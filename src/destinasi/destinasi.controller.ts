@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -7,9 +8,11 @@ import {
   Patch,
   Post,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
 
 import {
+  ApiBearerAuth,
   ApiOperation,
   ApiResponse,
   ApiTags,
@@ -18,6 +21,10 @@ import {
 import { CreateDestinasiDto } from './dto/create-destinasi.dto';
 import { UpdateDestinasiDto } from './dto/update-destinasi.dto';
 import { DestinasiService } from './destinasi.service';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
 
 @ApiTags('destinasi')
 @Controller('destinasi')
@@ -109,12 +116,15 @@ export class DestinasiController {
   }
 
   // =====================================================
-  // POST TAMBAH DESTINASI
+  // POST TAMBAH DESTINASI - KHUSUS ADMIN
   // =====================================================
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Menambahkan destinasi wisata',
+    summary: 'Menambahkan destinasi wisata (admin)',
   })
   @ApiResponse({
     status: 201,
@@ -124,6 +134,14 @@ export class DestinasiController {
     status: 400,
     description: 'Data destinasi tidak valid',
   })
+  @ApiResponse({
+    status: 401,
+    description: 'Token JWT tidak ada atau tidak valid',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Akses ditolak, hanya admin',
+  })
   create(
     @Body() createDestinasiDto: CreateDestinasiDto,
   ) {
@@ -131,16 +149,27 @@ export class DestinasiController {
   }
 
   // =====================================================
-  // PATCH UPDATE DESTINASI
+  // PATCH UPDATE DESTINASI - KHUSUS ADMIN
   // =====================================================
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Memperbarui data destinasi',
+    summary: 'Memperbarui data destinasi (admin)',
   })
   @ApiResponse({
     status: 200,
     description: 'Destinasi berhasil diperbarui',
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'Token JWT tidak ada atau tidak valid',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Akses ditolak, hanya admin',
   })
   @ApiResponse({
     status: 404,
@@ -157,16 +186,27 @@ export class DestinasiController {
   }
 
   // =====================================================
-  // DELETE DESTINASI
+  // DELETE DESTINASI - KHUSUS ADMIN
   // =====================================================
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Menghapus destinasi wisata',
+    summary: 'Menghapus destinasi wisata (admin)',
   })
   @ApiResponse({
     status: 200,
     description: 'Destinasi berhasil dihapus',
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'Token JWT tidak ada atau tidak valid',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Akses ditolak, hanya admin',
   })
   @ApiResponse({
     status: 404,
@@ -177,4 +217,4 @@ export class DestinasiController {
   ) {
     return this.destinasiService.remove(id);
   }
-} 
+}

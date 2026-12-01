@@ -48,9 +48,20 @@
           },
           "400": {
             "description": "Data destinasi tidak valid"
+          },
+          "401": {
+            "description": "Token JWT tidak ada atau tidak valid"
+          },
+          "403": {
+            "description": "Akses ditolak, hanya admin"
           }
         },
-        "summary": "Menambahkan destinasi wisata",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Menambahkan destinasi wisata (admin)",
         "tags": [
           "destinasi"
         ]
@@ -108,11 +119,22 @@
           "200": {
             "description": "Destinasi berhasil diperbarui"
           },
+          "401": {
+            "description": "Token JWT tidak ada atau tidak valid"
+          },
+          "403": {
+            "description": "Akses ditolak, hanya admin"
+          },
           "404": {
             "description": "Destinasi tidak ditemukan"
           }
         },
-        "summary": "Memperbarui data destinasi",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Memperbarui data destinasi (admin)",
         "tags": [
           "destinasi"
         ]
@@ -133,11 +155,22 @@
           "200": {
             "description": "Destinasi berhasil dihapus"
           },
+          "401": {
+            "description": "Token JWT tidak ada atau tidak valid"
+          },
+          "403": {
+            "description": "Akses ditolak, hanya admin"
+          },
           "404": {
             "description": "Destinasi tidak ditemukan"
           }
         },
-        "summary": "Menghapus destinasi wisata",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Menghapus destinasi wisata (admin)",
         "tags": [
           "destinasi"
         ]
@@ -196,6 +229,54 @@
           "destinasi"
         ]
       }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
     }
   },
   "info": {
@@ -212,6 +293,14 @@
   ],
   "servers": [],
   "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "description": "Masukkan access_token JWT dari hasil login"
+      }
+    },
     "schemas": {
       "CreateDestinasiDto": {
         "type": "object",
@@ -260,6 +349,14 @@
             "example": 15000
           }
         }
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {}
       }
     }
   }

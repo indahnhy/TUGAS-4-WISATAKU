@@ -1,0 +1,22 @@
+$kind: http-request
+name: DESTINASI
+url: "{{baseURL}}/DESTINASI"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"nama\": \"KOHANA\",\r
+
+    \    \"deskripsi\": \"Pantai wisata populer di Lombok\",\r
+
+    \    \"lokasi\": \"lombok barat\",\r
+
+    \    \"hargaTiket\": 20000,\r
+
+    \    \"createdAt\": \"2026-10-13T13:40:50.821Z\",\r
+
+    \    \"updatedAt\": \"2026-11-12T14:43:35.430Z\"\r
+
+    \  },"
+order: 3000

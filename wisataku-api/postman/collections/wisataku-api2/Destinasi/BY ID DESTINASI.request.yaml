@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseURL}}/DESTINASI/3"
+method: GET
+body:
+  type: json
+  content: ""
+order: 2000
